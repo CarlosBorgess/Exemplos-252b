@@ -55,7 +55,7 @@ switch (opcao)
     case 2:
         MetrosMilimetros metrosMilimetros = new MetrosMilimetros();
         int milimetros = MetrosMilimetros.Converter(2);
-        Console.WriteLine(milimetros);
+        Console.Write(milimetros);
         break;
 
     case 3:
