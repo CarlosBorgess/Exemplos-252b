@@ -33,10 +33,46 @@ catch (Exception e)
 }
 */
 using ConceitosBasicos.uteis;
+using System.Security.Cryptography;
 
-SomaDoisNumeros somaDoisNumeros = new SomaDoisNumeros();
-int resultado = somaDoisNumeros.Somar(20, 22);
-Console.WriteLine(resultado);
+Console.WriteLine("O que deseja fazer?");
+Console.WriteLine("Opcão 1- Soma dois numero \n1, Opção 2- Metros e milimetros \n2, Opção 3- Calcula aumento \n3 ");
+int opcao = int.Parse(Console.ReadLine());
 
-int milimetros = MetrosMilimetros.Converter(2);
-Console.WriteLine(milimetros);
+switch (opcao)
+{
+
+    case 1:
+        SomaDoisNumeros somaDoisNumeros = new SomaDoisNumeros();
+        Console.WriteLine("Entre com o primeiro numero: ");
+        int n1 = int.Parse(Console.ReadLine());
+        Console.WriteLine("Entre com o segundo numero: ");
+        int n2 = int.Parse(Console.ReadLine());
+        int resultado = somaDoisNumeros.Somar(n1, n2);
+        Console.WriteLine(resultado);
+        break;
+
+    case 2:
+        MetrosMilimetros metrosMilimetros = new MetrosMilimetros();
+        int milimetros = MetrosMilimetros.Converter(2);
+        Console.WriteLine(milimetros);
+        break;
+
+    case 3:
+        CalculaAumento calculaAumento = new CalculaAumento();
+        Console.WriteLine("informe o salário: ");
+        decimal salario = Convert.ToDecimal(Console.ReadLine());
+        Console.WriteLine("Informe o percentual de aumento: ");
+        float percentual = float.Parse(Console.ReadLine());
+        decimal percentualAumento = calculaAumento.Calcular(salario, percentual);
+        Console.WriteLine($"Para o salério {salario:c2}, o aumento de {percentual}% corresponde a {percentualAumento}");
+        Console.WriteLine($"O novo salário é {salario + percentualAumento}");
+        break;
+    default:
+        Console.WriteLine("Opção invalida");
+        break;
+}
+
+
+
+
